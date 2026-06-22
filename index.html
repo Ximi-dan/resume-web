@@ -1,0 +1,2325 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yao Sidan — 连接产品、增长与AI的探索者</title>
+<style>
+  /* ========== RESET & BASE ========== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+    background: #0a0a0f;
+    color: #e4e4e7;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img, video { max-width: 100%; display: block; }
+
+  /* ========== UTILITY ========== */
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 7rem 0; }
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+    color: #fff;
+  }
+  .section-subtitle {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  /* ========== NAV ========== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.3s;
+  }
+  .nav .container {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.875rem; color: rgba(255,255,255,0.55); transition: color 0.25s; }
+  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  .nav-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding-top: 60px;
+  }
+  .hero .container {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: center;
+  }
+  .hero-greeting {
+    font-size: 1.1rem; color: rgba(255,255,255,0.5);
+    margin-bottom: 0.5rem;
+  }
+  .hero-name {
+    font-size: clamp(3.5rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.05;
+    letter-spacing: -0.03em;
+    background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.75) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1.25rem;
+  }
+  .hero-tagline {
+    font-size: 1.15rem; color: rgba(255,255,255,0.5);
+    max-width: 420px; line-height: 1.7; margin-bottom: 2rem;
+  }
+  .hero-buttons { display: flex; gap: 0.85rem; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.7rem 1.5rem; border-radius: 9999px;
+    font-size: 0.9rem; font-weight: 600;
+    transition: all 0.25s; cursor: pointer;
+    border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: #f5a623; color: #0a0a0f;
+  }
+  .btn-primary:hover { background: #f7b84e; transform: translateY(-1px); }
+  .btn-outline {
+    border-color: rgba(255,255,255,0.2); color: #fff;
+  }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.04); }
+  .hero-visual {
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-avatar {
+    width: 280px; height: 280px; border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 80px rgba(245,166,35,0.08);
+  }
+  .hero-scroll-hint {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    font-size: 0.75rem; color: rgba(255,255,255,0.25);
+    animation: bounce 2s infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ========== ABOUT ========== */
+  #about .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; margin-top: 3rem;
+  }
+  .about-text p {
+    color: rgba(255,255,255,0.6); line-height: 1.85;
+    margin-bottom: 1.25rem; font-size: 0.95rem;
+  }
+  .about-text .highlight {
+    color: #f5a623; font-weight: 500;
+  }
+  .timeline-item {
+    display: flex; gap: 1.25rem; margin-bottom: 2rem;
+    padding: 1.25rem; border-radius: 12px;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .timeline-item:hover {
+    border-color: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.03);
+  }
+  .timeline-num {
+    font-size: 0.75rem; font-weight: 700;
+    color: rgba(255,255,255,0.2); min-width: 2rem;
+  }
+  .timeline-date { font-size: 0.8rem; color: rgba(255,255,255,0.35); margin-bottom: 0.2rem; }
+  .timeline-role { font-weight: 600; color: #fff; font-size: 1rem; }
+  .timeline-org { font-size: 0.85rem; color: rgba(255,255,255,0.45); }
+
+  /* ========== EXPERIENCE ========== */
+  .exp-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 2rem;
+    margin-bottom: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .exp-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .exp-card-quote {
+    font-size: 1.05rem; font-weight: 600; color: #fff;
+    margin-bottom: 0.75rem; line-height: 1.5;
+  }
+  .exp-card-meta { font-size: 0.85rem; color: rgba(255,255,255,0.4); margin-bottom: 0.75rem; }
+  .exp-card-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem; }
+  .tag {
+    display: inline-block; padding: 0.25rem 0.75rem;
+    border-radius: 9999px; font-size: 0.75rem; font-weight: 500;
+    background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.6);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .exp-card-stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+  .exp-stat { text-align: center; }
+  .exp-stat-val {
+    font-size: 1.6rem; font-weight: 700; color: #f5a623;
+  }
+  .exp-stat-label { font-size: 0.7rem; color: rgba(255,255,255,0.4); }
+  .exp-card-link {
+    font-size: 0.85rem; color: #f5a623; font-weight: 500;
+  }
+  .exp-card-link:hover { text-decoration: underline; }
+
+  /* Exp Detail */
+  .exp-detail {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  .exp-detail-header {
+    display: flex; flex-wrap: wrap; gap: 2rem; margin-bottom: 2rem;
+    padding-bottom: 1.5rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .exp-detail-header-item { font-size: 0.85rem; }
+  .exp-detail-header-item span { display: block; color: rgba(255,255,255,0.4); font-size: 0.7rem; margin-bottom: 0.2rem; }
+  .exp-detail-header-item strong { color: #fff; }
+  .exp-detail h4 { color: #f5a623; font-size: 1rem; margin: 1.5rem 0 0.75rem; }
+  .exp-detail p { color: rgba(255,255,255,0.55); line-height: 1.85; margin-bottom: 1rem; font-size: 0.9rem; }
+
+  /* ========== AI PROJECTS ========== */
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
+  .project-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .project-card:hover { border-color: rgba(255,255,255,0.15); transform: translateY(-2px); }
+  .project-card-img {
+    width: 100%; height: 220px; object-fit: cover;
+    background: rgba(255,255,255,0.03);
+  }
+  .project-card-body { padding: 1.5rem; }
+  .project-card-title { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+  .project-card-desc { font-size: 0.9rem; color: rgba(255,255,255,0.5); line-height: 1.6; margin-bottom: 1rem; }
+  .project-card-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  /* Project Detail */
+  .project-detail {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 2.5rem; margin-bottom: 3rem;
+  }
+  .project-detail h4 { color: #f5a623; font-size: 1rem; margin: 1.5rem 0 0.75rem; }
+  .project-detail p { color: rgba(255,255,255,0.55); line-height: 1.85; margin-bottom: 1rem; font-size: 0.9rem; }
+  .project-detail h5 { color: rgba(255,255,255,0.7); font-size: 0.9rem; margin-bottom: 0.5rem; }
+  .project-detail ul { list-style: none; margin-bottom: 1rem; }
+  .project-detail li {
+    color: rgba(255,255,255,0.45); font-size: 0.88rem;
+    padding: 0.25rem 0; padding-left: 1.25rem; position: relative;
+  }
+  .project-detail li::before {
+    content: ''; position: absolute; left: 0; top: 0.7rem;
+    width: 5px; height: 5px; border-radius: 50%;
+    background: rgba(245,166,35,0.5);
+  }
+  .video-container {
+    margin: 2rem 0; border-radius: 12px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .video-container video { width: 100%; display: block; }
+
+  /* ========== SKILLS ========== */
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .skill-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px; padding: 2rem;
+    transition: border-color 0.3s;
+  }
+  .skill-card:hover { border-color: rgba(255,255,255,0.15); }
+  .skill-card-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .skill-card-title { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 0.75rem; }
+  .skill-card-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); line-height: 1.65; margin-bottom: 1rem; }
+  .skill-card-tools { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+  /* ========== CONTACT ========== */
+  #contact { padding-bottom: 10rem; }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; }
+  .contact-info-item { margin-bottom: 1.5rem; }
+  .contact-info-label { font-size: 0.7rem; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.3rem; }
+  .contact-info-value { font-size: 0.95rem; color: rgba(255,255,255,0.7); }
+  .contact-info-value a:hover { color: #f5a623; }
+
+  /* ========== LIGHT EDITORIAL REDESIGN ========== */
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #565656;
+    --subtle: #8b8b8b;
+    --soft: #fafafa;
+    --line: #e9e3da;
+    --line-strong: #111111;
+    --accent: #111111;
+    --accent-soft: #f4efe8;
+    --shadow: 0 22px 48px rgba(17, 17, 17, 0.08);
+    --display-cn: "Songti SC", SimSun, STSong, "Noto Serif CJK SC", serif;
+    --sans-cn: "PingFang SC", DengXian, "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  }
+
+  html { background: var(--paper); }
+  body {
+    font-family: var(--sans-cn);
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  body::before {
+    content: none;
+  }
+
+  .container { max-width: 1280px; padding: 0 1.5rem; }
+  .section { padding: 7.5rem 0; border-top: 1px solid var(--line); }
+  .section:first-of-type { border-top: 0; }
+
+  .section-label,
+  .timeline-date,
+  .exp-card-meta,
+  .exp-card-link,
+  .contact-info-label,
+  .skill-card-tools {
+    font-family: var(--sans-cn);
+    letter-spacing: 0.08em;
+  }
+
+  .section-label {
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    margin-bottom: 1.1rem;
+  }
+
+  .section-title,
+  .hero-name,
+  .exp-card-quote,
+  .project-card-title,
+  .skill-card-title,
+  .exp-detail h3,
+  .project-detail h3 {
+    font-family: var(--display-cn);
+    letter-spacing: 0;
+  }
+
+  .section-title {
+    color: var(--ink);
+    font-weight: 700;
+    line-height: 1.08;
+    font-size: clamp(2rem, 3.8vw, 3.75rem);
+  }
+
+  .section-subtitle,
+  .hero-greeting,
+  .hero-tagline,
+  .about-text p,
+  .exp-card-desc,
+  .project-card-desc,
+  .skill-card-desc,
+  .exp-detail p,
+  .project-detail p,
+  .project-detail li,
+  .timeline-org,
+  .contact-info-value {
+    color: var(--muted) !important;
+  }
+
+  .nav {
+    background: rgba(255,255,255,0.96);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 1px 0 rgba(17,17,17,0.02);
+    color: var(--ink);
+  }
+
+  .nav-logo {
+    color: var(--ink);
+    font-family: var(--display-cn);
+    font-weight: 700;
+    letter-spacing: 0;
+  }
+
+  .nav-links a {
+    position: relative;
+    color: var(--muted);
+    padding: 0.25rem 0;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.35rem;
+    height: 1px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s ease;
+  }
+  .nav-links a:hover,
+  .nav-links a.active { color: var(--ink); }
+  .nav-links a:hover::after,
+  .nav-links a.active::after { transform: scaleX(1); }
+  .nav-toggle { color: var(--ink); }
+
+  .hero {
+    min-height: 94vh;
+    position: relative;
+  }
+
+  .hero .container {
+    grid-template-columns: minmax(0, 1.12fr) minmax(260px, 0.88fr);
+    gap: 5rem;
+  }
+
+  .hero-greeting { font-size: 1rem; }
+  .hero-name {
+    color: var(--ink);
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    font-size: clamp(3.35rem, 6.4vw, 5.8rem);
+    font-weight: 500;
+    line-height: 0.92;
+  }
+
+  .hero-tagline {
+    max-width: 560px;
+    font-size: 1.08rem;
+    line-height: 1.95;
+  }
+
+  .hero-tagline-main {
+    display: block;
+    margin-bottom: 0.55rem;
+    color: var(--ink);
+    font-size: 1.35rem;
+    line-height: 1.65;
+  }
+
+  .hero-tagline-main strong {
+    font-weight: 700;
+  }
+
+  .hero-tagline-desc {
+    display: block;
+  }
+
+  .btn {
+    border-radius: 999px;
+    padding: 0.82rem 1.6rem;
+    font-weight: 600;
+    box-shadow: none;
+    transform: translateY(0);
+  }
+
+  .btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  .btn-primary:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(17,17,17,0.14);
+  }
+
+  .btn-outline {
+    border-color: var(--line-strong);
+    color: var(--ink);
+    background: var(--paper);
+  }
+
+  .btn-outline:hover {
+    border-color: var(--ink);
+    background: var(--soft);
+    transform: translateY(-2px);
+  }
+
+  .hero-avatar {
+    width: min(380px, 72vw);
+    height: min(480px, 86vw);
+    border-radius: 8px;
+    border: 1px solid var(--ink);
+    box-shadow: 18px 18px 0 #f0ebe4;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+  .hero-avatar:hover {
+    transform: translate(-4px, -4px);
+    box-shadow: 26px 26px 0 #f0ebe4;
+  }
+
+  .hero-scroll-hint { color: #b5aca1; }
+
+  .about-text .highlight,
+  .exp-stat-val,
+  .exp-card-link,
+  .project-detail h4,
+  .exp-detail h4,
+  .contact-info-value a:hover {
+    color: var(--accent) !important;
+  }
+
+  #about .about-grid {
+    align-items: start;
+    margin-top: 2.4rem;
+    --about-title-offset: clamp(5.8rem, 8.6vw, 8.6rem);
+  }
+
+  #about .about-timeline {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: calc(100% + var(--about-title-offset));
+    margin-top: calc(-1 * var(--about-title-offset));
+  }
+
+  #about .timeline-item:first-child {
+    margin-top: 0;
+  }
+
+  #about .timeline-item:last-child {
+    margin-bottom: 0;
+  }
+
+  #about .timeline-date {
+    color: var(--subtle) !important;
+  }
+
+  #about .timeline-role {
+    color: var(--ink) !important;
+  }
+
+  #about .timeline-org {
+    color: var(--muted) !important;
+  }
+
+  .timeline-item,
+  .exp-card,
+  .exp-detail,
+  .project-card,
+  .project-detail,
+  .skill-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: none;
+  }
+
+  .timeline-item,
+  .exp-card,
+  .project-card,
+  .project-detail,
+  .exp-detail,
+  .skill-card {
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+  }
+
+  .timeline-item:hover,
+  .exp-card:hover,
+  .project-card:hover,
+  .skill-card:hover {
+    background: var(--paper);
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
+    transform: translateY(-6px);
+  }
+
+  .timeline-num {
+    color: var(--ink);
+    font-family: var(--display-cn);
+    font-size: 1.15rem;
+  }
+  .timeline-role,
+  .exp-card-quote,
+  .project-card-title,
+  .skill-card-title,
+  .exp-detail h3,
+  .project-detail h3,
+  .exp-detail-header-item strong,
+  .project-detail h5 {
+    color: var(--ink) !important;
+  }
+
+  .exp-detail strong,
+  .project-detail strong {
+    color: var(--ink) !important;
+    font-weight: 600;
+  }
+
+  .exp-card {
+    padding: 2.15rem 2.35rem;
+    cursor: pointer;
+  }
+
+  .exp-card.is-selected {
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+
+  .exp-card-quote {
+    max-width: 920px;
+    margin-bottom: 0.95rem;
+    font-size: clamp(1.25rem, 1.9vw, 1.65rem);
+    font-family: var(--display-cn);
+    font-weight: 700;
+    line-height: 1.55;
+    color: var(--ink) !important;
+  }
+
+  .exp-card-meta {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding: 0.28rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    color: var(--subtle) !important;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+  }
+
+  .exp-card-desc {
+    max-width: 940px;
+    margin-bottom: 1.25rem !important;
+    color: var(--muted) !important;
+    font-size: 0.94rem !important;
+    line-height: 1.9;
+  }
+
+  .exp-card-desc + .exp-card-tags {
+    margin-top: 0.35rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .exp-card-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 1.45rem 0 1.2rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .exp-stat {
+    text-align: left;
+    padding: 0 1.2rem;
+    border-left: 1px solid var(--line);
+  }
+
+  .exp-stat:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .exp-stat-val {
+    display: block;
+    margin-bottom: 0.15rem;
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+
+  .exp-stat-label {
+    display: block;
+    color: var(--subtle) !important;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    letter-spacing: 0.04em;
+  }
+
+  .exp-card-meta,
+  .exp-stat-label,
+  .exp-detail-header-item span {
+    color: var(--subtle) !important;
+  }
+
+  .tag {
+    background: var(--paper);
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.72rem;
+    padding: 0.22rem 0.68rem;
+  }
+
+  .exp-card-tags {
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .exp-card-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.1rem;
+    color: var(--ink) !important;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+  }
+
+  .exp-card-link:hover {
+    text-decoration: none;
+    transform: translateX(4px);
+  }
+
+  .exp-detail,
+  .project-detail {
+    padding: 2.6rem;
+  }
+
+  .exp-detail {
+    display: block;
+    padding: clamp(2.2rem, 4vw, 3.4rem);
+    background: var(--paper);
+  }
+
+  .exp-detail > h3 {
+    max-width: 900px;
+    margin-bottom: 0.55rem !important;
+    font-size: clamp(1.45rem, 2.35vw, 2rem);
+    font-weight: 500 !important;
+    line-height: 1.35;
+  }
+
+  .exp-detail > h3 + p {
+    max-width: 880px;
+    margin-bottom: 1.6rem !important;
+    color: var(--muted) !important;
+    font-size: 0.96rem !important;
+    line-height: 1.9;
+  }
+
+  .exp-detail-header {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin: 0 0 1.8rem;
+    padding: 0;
+    border: 0;
+  }
+
+  .exp-detail-header-item {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+  }
+
+  .exp-detail-header-item:first-child {
+    border-left: 1px solid var(--line);
+  }
+
+  .exp-detail-header-item span {
+    letter-spacing: 0.08em;
+  }
+
+  .exp-detail-header-item strong {
+    display: block;
+    font-size: 0.98rem;
+    line-height: 1.45;
+  }
+
+  .exp-detail > h4 {
+    margin: 1.8rem 0 0.75rem !important;
+    padding: 1.05rem 1.15rem 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1.08rem;
+    font-weight: 500;
+    line-height: 1.5;
+  }
+
+  .exp-detail > h4::before {
+    content: none;
+  }
+
+  .exp-detail > h4 ~ p {
+    margin: 0 0 0.85rem !important;
+    padding: 0 1.15rem;
+    color: var(--muted) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.9;
+  }
+
+  .exp-detail > h4 ~ p strong {
+    color: var(--ink) !important;
+  }
+
+  .exp-detail > .exp-detail-header ~ p:not([style*="text-align:center"]) {
+    display: block;
+    margin: 0 0 0.9rem !important;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--muted) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.9;
+  }
+
+  .exp-detail > h4 ~ p:not([style*="text-align:center"]) {
+    display: block;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .exp-detail > .exp-detail-header ~ p > strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.6;
+  }
+
+  .exp-detail > p[style*="text-align:center"] {
+    margin: 0 0 1.6rem !important;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+    color: var(--ink) !important;
+    text-align: left !important;
+  }
+
+  .exp-detail > div[style*="border-top"] {
+    margin-top: 1.8rem !important;
+    padding: 1.35rem 1.5rem !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 8px;
+    background: var(--soft);
+  }
+
+  .exp-detail > div[style*="border-top"] p:first-child {
+    margin-bottom: 0.45rem;
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1.05rem;
+    font-weight: 500 !important;
+  }
+
+  .webeye-detail {
+    padding: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .webeye-detail > h3 {
+    max-width: 760px;
+    font-size: clamp(1.55rem, 2.4vw, 2.15rem);
+  }
+
+  .webeye-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin: 0 0 1.15rem;
+  }
+
+  .webeye-metrics div {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+  }
+
+  .webeye-metrics span {
+    display: block;
+    margin-bottom: 0.18rem;
+    color: var(--ink);
+    font-family: var(--display-cn);
+    font-size: clamp(1.55rem, 2.6vw, 2.2rem);
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .webeye-metrics p {
+    margin: 0 !important;
+    color: var(--subtle) !important;
+    font-size: 0.78rem !important;
+    line-height: 1.45;
+  }
+
+  .webeye-work-card {
+    margin-top: 1rem;
+    padding: 1.35rem 1.45rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .webeye-work-card + .webeye-work-card {
+    margin-top: 1rem;
+  }
+
+  .webeye-work-card h4 {
+    margin: 0 0 0.95rem !important;
+    padding: 0 0 0.75rem;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1.12rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .webeye-work-card p {
+    display: block;
+    margin: 0 0 0.75rem !important;
+    padding: 0 !important;
+    color: var(--muted) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.85;
+  }
+
+  .webeye-work-card p:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .webeye-work-card p strong:first-child {
+    display: inline;
+    min-width: 0;
+    color: var(--ink) !important;
+    font-weight: 600;
+  }
+
+  .webeye-work-card p strong[style] {
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1.08em;
+    font-weight: 500;
+  }
+
+  .exp-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 5rem 1.5rem 2rem;
+    background: rgba(255,255,255,0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .exp-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .exp-modal-panel {
+    position: relative;
+    width: min(1120px, 100%);
+    max-height: min(82vh, 820px);
+    overflow: auto;
+    border: 1px solid var(--ink);
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: 0 30px 90px rgba(17,17,17,0.18);
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.25s ease;
+  }
+
+  .exp-modal.is-open .exp-modal-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .exp-modal-close {
+    position: sticky;
+    top: 0.8rem;
+    left: calc(100% - 3rem);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0.8rem 0.8rem -3.05rem auto;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.9);
+    color: var(--ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .exp-modal-close:hover {
+    border-color: var(--ink);
+    transform: rotate(90deg);
+  }
+
+  body.exp-modal-open {
+    overflow: hidden;
+  }
+
+  .exp-detail {
+    margin: 0 !important;
+    border: 0;
+    box-shadow: none;
+  }
+
+  .exp-detail:not(.is-open) {
+    display: none !important;
+  }
+
+  .exp-detail > div[style*="border-top"],
+  .project-detail > div[style*="border-top"] {
+    border-top-color: var(--line) !important;
+  }
+
+  .project-card {
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-card.is-selected {
+    border-color: var(--ink);
+    box-shadow: var(--shadow);
+    transform: translateY(-4px);
+  }
+
+  .project-card-img {
+    background: var(--soft);
+    border-bottom: 1px solid var(--line);
+    transition: transform 0.4s ease, filter 0.4s ease;
+  }
+
+  .project-card:hover .project-card-img {
+    transform: scale(1.025);
+    filter: saturate(1.04) contrast(1.02);
+  }
+
+  .project-card-link {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 1rem;
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: transform 0.2s ease;
+  }
+
+  .project-card-link:hover {
+    transform: translateX(4px);
+  }
+
+  .project-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: 5rem 1.5rem 2rem;
+    background: rgba(255,255,255,0.58);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+
+  .project-modal.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  .project-modal-panel {
+    position: relative;
+    width: min(1120px, 100%);
+    max-height: min(82vh, 820px);
+    overflow: auto;
+    border: 1px solid var(--ink);
+    border-radius: 10px;
+    background: var(--paper);
+    box-shadow: 0 30px 90px rgba(17,17,17,0.18);
+    transform: translateY(16px) scale(0.98);
+    transition: transform 0.25s ease;
+  }
+
+  .project-modal.is-open .project-modal-panel {
+    transform: translateY(0) scale(1);
+  }
+
+  .project-modal-close {
+    position: sticky;
+    top: 0.8rem;
+    left: calc(100% - 3rem);
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    margin: 0.8rem 0.8rem -3.05rem auto;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.9);
+    color: var(--ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .project-modal-close:hover {
+    border-color: var(--ink);
+    transform: rotate(90deg);
+  }
+
+  body.project-modal-open {
+    overflow: hidden;
+  }
+
+  .project-detail {
+    margin: 0 !important;
+    border: 0;
+    box-shadow: none;
+    padding: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .project-detail:not(.is-open) {
+    display: none !important;
+  }
+
+  .project-detail > h3 {
+    max-width: 760px;
+    margin-bottom: 0.45rem !important;
+    color: var(--ink) !important;
+    font-size: clamp(1.6rem, 2.6vw, 2.25rem);
+    font-weight: 500 !important;
+    line-height: 1.3;
+  }
+
+  .project-detail > h3 + p {
+    max-width: 760px;
+    margin-bottom: 1.55rem !important;
+    color: var(--muted) !important;
+    font-size: 0.98rem !important;
+    line-height: 1.85;
+  }
+
+  .project-detail > h4,
+  .project-detail > h5 {
+    margin: 1rem 0 0 !important;
+    padding: 1.05rem 1.15rem 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background: var(--soft);
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1.08rem;
+    font-weight: 700;
+    line-height: 1.45;
+  }
+
+  .project-detail > h5 {
+    font-size: 1rem;
+  }
+
+  .project-detail > h4 + p,
+  .project-detail > h5 + p {
+    margin: 0 0 1rem !important;
+    padding: 0.8rem 1.15rem 1.05rem;
+    border: 1px solid var(--line);
+    border-top: 0;
+    border-radius: 0 0 10px 10px;
+    background: #fff;
+    color: var(--muted) !important;
+    font-size: 0.92rem !important;
+    line-height: 1.9;
+  }
+
+  .project-detail > h4:nth-of-type(4) + p,
+  .project-detail > h4:nth-of-type(5) + p {
+    background: rgba(255,255,255,0.76);
+  }
+
+  .project-detail > h5 + p strong {
+    display: inline;
+    color: var(--ink) !important;
+    font-weight: 600;
+  }
+
+  .project-detail .video-container {
+    margin: 1.5rem 0 0;
+    border: 1px solid var(--ink);
+    border-radius: 10px;
+    background: #000;
+  }
+
+  .project-detail .video-container video {
+    width: 100%;
+    display: block;
+    background: #000;
+  }
+
+  .project-detail li::before {
+    background: var(--accent);
+  }
+
+  .video-container {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--soft);
+  }
+
+  .skill-card-icon {
+    color: var(--accent);
+    opacity: 0.9;
+  }
+
+  #skills {
+    background: var(--paper);
+  }
+
+  #skills .section-label {
+    display: block;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  #skills .section-label::after {
+    content: none;
+  }
+
+  #skills .section-title {
+    max-width: 920px;
+    margin-bottom: 2.6rem;
+    white-space: nowrap;
+  }
+
+  #skills .section-title::after {
+    content: none;
+  }
+
+  .skills-grid {
+    gap: 1.6rem;
+    margin-top: 0;
+  }
+
+  .skill-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 430px;
+    padding: clamp(1.7rem, 3vw, 2.6rem);
+    border: 1px solid #dedede;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(124,58,237,0.28);
+    box-shadow: 0 24px 60px rgba(70,92,255,0.09);
+    transform: translateY(-5px);
+  }
+
+  .skill-card-icon {
+    display: none;
+  }
+
+  .skill-card-title {
+    order: 1;
+    margin-bottom: 1.8rem;
+    color: var(--accent) !important;
+    font-family: var(--sans-cn);
+    font-size: 0.86rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+
+  .skill-card-statement {
+    order: 2;
+    margin-bottom: 1.55rem;
+    color: var(--ink);
+    font-family: var(--display-cn);
+    font-size: clamp(1.45rem, 2.2vw, 2rem);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .skill-card-statement strong {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .skill-card-desc {
+    order: 3;
+    margin-bottom: 2rem;
+    color: var(--muted) !important;
+    font-size: 0.9rem;
+    line-height: 1.85;
+    min-height: 8.4rem;
+  }
+
+  .skill-card-tools {
+    order: 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0;
+    color: var(--accent) !important;
+    font-size: 0.86rem;
+    letter-spacing: 0;
+  }
+
+  .skill-card-tools span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0.3rem 0.85rem;
+    border: 0;
+    border-radius: 999px;
+    background: rgba(124,58,237,0.10);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .skills-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+  }
+
+  .skills-note::before,
+  .skills-note::after {
+    content: "";
+    width: 7rem;
+    max-width: 16vw;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .contact-info-label { color: var(--subtle); }
+
+  #contact .contact-grid > .fade-in:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    align-content: flex-start;
+  }
+
+  .contact-info-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+
+  .contact-info-label {
+    margin-bottom: 0;
+    color: var(--subtle);
+    font-size: 0.72rem;
+    line-height: 1;
+  }
+
+  .contact-info-value {
+    color: var(--ink) !important;
+    font-size: 0.92rem;
+    line-height: 1;
+  }
+
+  .contact-info-value a {
+    color: var(--ink);
+  }
+
+  /* ========== LIGHT MONO TECH THEME ========== */
+  :root {
+    --paper: #ffffff;
+    --ink: #111111;
+    --muted: #5f6368;
+    --subtle: #8a8f98;
+    --soft: #f5f5f7;
+    --line: rgba(17,17,17,0.09);
+    --line-strong: rgba(17,17,17,0.18);
+    --accent: #7c3aed;
+    --accent-2: #a855f7;
+    --accent-soft: rgba(124,58,237,0.08);
+    --glass: rgba(255,255,255,0.72);
+    --glass-strong: rgba(255,255,255,0.88);
+    --shadow: 0 18px 46px rgba(0,0,0,0.08);
+    --glow: inset 0 0 0 1px rgba(255,255,255,0.72), 0 18px 46px rgba(0,0,0,0.07);
+  }
+
+  html,
+  body {
+    background: #ffffff;
+  }
+
+  .section {
+    border-top-color: rgba(17,17,17,0.08);
+  }
+
+  .section-label,
+  .about-text .highlight,
+  .exp-stat-val,
+  .exp-card-link,
+  .project-card-link,
+  .project-detail h4,
+  .exp-detail h4,
+  .contact-info-value a:hover {
+    color: var(--accent) !important;
+  }
+
+  .nav {
+    background: rgba(255,255,255,0.76);
+    border-bottom: 0;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  }
+
+  .nav-links a::after {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 18px 34px rgba(124,58,237,0.22);
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #6d28d9, #9333ea);
+    border-color: transparent;
+    box-shadow: 0 20px 42px rgba(124,58,237,0.30);
+  }
+
+  .btn-outline {
+    border-color: rgba(17,17,17,0.14);
+    background: rgba(255,255,255,0.55);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.72), 0 12px 28px rgba(0,0,0,0.05);
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(17,17,17,0.28);
+    background: rgba(255,255,255,0.78);
+  }
+
+  .hero-avatar {
+    border: 0;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.7), 0 24px 60px rgba(0,0,0,0.10);
+  }
+
+  .hero-avatar:hover {
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.8), 0 30px 74px rgba(0,0,0,0.12);
+  }
+
+  .timeline-item,
+  .exp-card,
+  .exp-detail,
+  .project-card,
+  .project-detail,
+  .skill-card,
+  .contact-info-item,
+  .exp-detail-header-item,
+  .webeye-metrics div,
+  .webeye-work-card,
+  .project-detail > h4,
+  .project-detail > h5,
+  .project-detail > h4 + p,
+  .project-detail > h5 + p,
+  .exp-detail > .exp-detail-header ~ p:not([style*="text-align:center"]),
+  .exp-detail > p[style*="text-align:center"],
+  .exp-detail > div[style*="border-top"] {
+    border: 0 !important;
+    background: rgba(255,255,255,0.72);
+    box-shadow: var(--glow);
+    backdrop-filter: blur(18px) saturate(1.08);
+    -webkit-backdrop-filter: blur(18px) saturate(1.08);
+  }
+
+  .timeline-item:hover,
+  .exp-card:hover,
+  .exp-card.is-selected,
+  .project-card:hover,
+  .project-card.is-selected,
+  .skill-card:hover {
+    background: rgba(255,255,255,0.9);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.74), 0 26px 70px rgba(0,0,0,0.10);
+  }
+
+  .tag,
+  .skill-card-tools span {
+    border: 0;
+    background: #f5f5f7;
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(17,17,17,0.05);
+  }
+
+  .exp-card-meta,
+  .exp-card-stats,
+  .exp-stat,
+  .exp-detail-header,
+  .project-card-img {
+    border-color: rgba(17,17,17,0.08) !important;
+  }
+
+  .exp-stat-val,
+  .webeye-metrics span,
+  .skill-card-title,
+  .skill-card-statement strong,
+  .skill-card-tools,
+  .skill-card-tools span {
+    color: var(--accent) !important;
+  }
+
+  .webeye-work-card p strong[style],
+  .project-detail > h5 + p strong,
+  .exp-detail strong,
+  .project-detail strong {
+    color: var(--ink) !important;
+  }
+
+  .exp-modal,
+  .project-modal {
+    background: rgba(245,245,247,0.62);
+    backdrop-filter: blur(24px) saturate(1.08);
+    -webkit-backdrop-filter: blur(24px) saturate(1.08);
+  }
+
+  .exp-modal-panel,
+  .project-modal-panel {
+    border: 0;
+    background: rgba(255,255,255,0.82);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.78), 0 34px 110px rgba(0,0,0,0.16);
+    backdrop-filter: blur(22px) saturate(1.08);
+    -webkit-backdrop-filter: blur(22px) saturate(1.08);
+  }
+
+  .exp-modal-close,
+  .project-modal-close {
+    border: 0;
+    background: rgba(255,255,255,0.76);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(17,17,17,0.06), 0 10px 24px rgba(0,0,0,0.08);
+  }
+
+  .video-container,
+  .project-detail .video-container {
+    border: 0;
+    box-shadow: 0 26px 70px rgba(17,17,17,0.18);
+  }
+
+  .skills-note::before,
+  .skills-note::after {
+    background: rgba(17,17,17,0.10);
+  }
+
+  ::selection {
+    background: rgba(124,58,237,0.18);
+    color: var(--ink);
+  }
+
+  .timeline-item,
+  .exp-card,
+  .project-card,
+  .skill-card,
+  .contact-info-item {
+    border: 0 !important;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.74), 0 18px 46px rgba(0,0,0,0.07);
+  }
+
+  .exp-detail,
+  .project-detail,
+  .webeye-work-card,
+  .webeye-metrics div,
+  .exp-detail-header-item {
+    border: 0 !important;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.72), 0 18px 46px rgba(0,0,0,0.06);
+  }
+
+  .project-detail > h4,
+  .project-detail > h5 {
+    margin: 1rem 0 0 !important;
+    padding: 1rem 1.15rem 0.85rem !important;
+    border: 0 !important;
+    border-radius: 14px 14px 0 0;
+    background: #f5f5f7 !important;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.88);
+    color: var(--ink) !important;
+    font-family: var(--display-cn);
+    font-size: 1.05rem !important;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .project-detail > h4 + p,
+  .project-detail > h5 + p {
+    margin: 0 0 1rem !important;
+    padding: 1rem 1.15rem 1.15rem !important;
+    border: 0 !important;
+    border-radius: 0 0 14px 14px;
+    background: rgba(255,255,255,0.76) !important;
+    box-shadow: inset 0 -1px 0 rgba(255,255,255,0.72), 0 16px 38px rgba(0,0,0,0.045);
+    color: var(--muted) !important;
+    font-family: var(--sans-cn);
+    font-size: 0.92rem !important;
+    line-height: 1.9;
+  }
+
+  .project-detail > h5 + p strong,
+  .project-detail > h4 + p strong {
+    color: var(--ink) !important;
+    font-family: var(--sans-cn);
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  ::selection {
+    background: rgba(124,58,237,0.16);
+    color: var(--ink);
+  }
+
+  /* ========== FADE-IN ANIMATION ========== */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: rgba(255,255,255,0.98); padding: 1rem 2rem; gap: 1rem; border-bottom: 1px solid var(--line); box-shadow: var(--shadow); }
+    .nav-toggle { display: block; }
+    .hero .container { grid-template-columns: 1fr; text-align: center; }
+    .hero-tagline { margin: 0 auto 2rem; }
+    .hero-buttons { justify-content: center; }
+    .hero-avatar { width: 200px; height: 200px; }
+    .about-grid, .project-grid, .skills-grid, .contact-grid { grid-template-columns: 1fr; }
+    .section { padding: 4rem 0; }
+    .hero-name { font-size: 3.2rem; }
+    .section-title { font-size: 2.15rem; }
+    .skill-card {
+      min-height: auto;
+    }
+    .skill-card-statement {
+      font-size: 1.55rem;
+    }
+    .skills-note {
+      gap: 0.9rem;
+      font-size: 0.86rem;
+      letter-spacing: 0.04em;
+    }
+    .exp-detail {
+      display: block;
+      background: var(--paper);
+      padding: 1.6rem;
+    }
+    .exp-detail-header {
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+    }
+    .exp-detail-header-item {
+      padding: 0;
+      border-left: 0;
+    }
+    .exp-detail > h4 {
+      margin-top: 1.5rem !important;
+    }
+    .exp-detail > .exp-detail-header ~ p:not([style*="text-align:center"]) {
+      display: block;
+    }
+    .exp-detail > h4 ~ p:not([style*="text-align:center"]) {
+      display: block;
+    }
+    .webeye-metrics {
+      grid-template-columns: 1fr;
+    }
+    .webeye-work-card {
+      padding: 1.1rem;
+    }
+    .webeye-work-card p strong:first-child {
+      display: block;
+      min-width: 0;
+      margin-bottom: 0.15rem;
+    }
+    .webeye-work-card p {
+      display: block;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .container { padding: 0 1rem; }
+    .exp-card-stats { gap: 1rem; }
+    .hero-name { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== NAVIGATION ==================== -->
+<nav class="nav" id="nav">
+  <div class="container">
+    <a href="#hero" class="nav-logo">Yao Sidan</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero" class="active">首页</a></li>
+      <li><a href="#about">关于我</a></li>
+      <li><a href="#experience">实习经历</a></li>
+      <li><a href="#projects">AI Side Project</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#contact">联系我</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="fade-in">
+      <p class="hero-greeting">Hi，我是</p>
+      <h1 class="hero-name">姚思丹</h1>
+      <p class="hero-tagline">
+        <span class="hero-tagline-main">连接<strong>产品</strong>、<strong>增长</strong>与<strong>AI</strong> 的探索者。</span>
+        <span class="hero-tagline-desc">东南大学风景园林硕士，正在转向AI产品与增长产品方向。我关注如何把产品、增长和内容生产中的复杂流程，拆解为可复用的Agent、Skill与Workflow。</span>
+      </p>
+      <div class="hero-buttons">
+        <a href="姚思丹CV.pdf" class="btn btn-primary" download>下载简历</a>
+        <a href="#contact" class="btn btn-outline">联系我</a>
+      </div>
+    </div>
+    <div class="hero-visual fade-in">
+      <img src="photo.png" alt="姚思丹" class="hero-avatar">
+    </div>
+  </div>
+  <p class="hero-scroll-hint">&#8595; Scroll</p>
+</section>
+
+<!-- ==================== ABOUT ==================== -->
+<section class="section" id="about">
+  <div class="container">
+    <p class="section-label fade-in">01 / 关于我</p>
+    <h2 class="section-title fade-in">跨界出发。<br>AI向前。</h2>
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p>我的背景起点是风景园林设计。相比单一功能训练，设计教育更强调从复杂场景中识别问题：理解人的行为、空间关系、使用路径与真实约束，并将模糊需求转化为清晰的结构、流程和表达。</p>
+        <p>后来我将这种<span class="highlight">"复杂问题拆解能力"</span>迁移到产品和增长场景中。从教育增长、定制化管理软件，到互联网出海工具产品，我逐步参与了用户触达、业务流程梳理、产品原型设计、A/B测试和增长链路优化，形成了从用户理解到方案验证的产品思维。</p>
+        <p>我对AI的探索，也不是停留在生成内容本身。我更关注如何把稳定、高频、依赖经验的工作流程拆解出来，转化为可复用的<span class="highlight">Agent、Skill与Workflow</span>，让AI真正进入分析、决策和执行链路。</p>
+      </div>
+      <div class="about-timeline fade-in">
+        <div class="timeline-item">
+          <span class="timeline-num">01</span>
+          <div>
+            <p class="timeline-date">2024.09 – 2027.06</p>
+            <p class="timeline-role">东南大学</p>
+            <p class="timeline-org">风景园林硕士 | 环境模拟与系统问题研究</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-num">02</span>
+          <div>
+            <p class="timeline-date">2020.09 – 2024.06</p>
+            <p class="timeline-role">北京林业大学</p>
+            <p class="timeline-org">风景园林学士 | 空间设计与复杂场景表达</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-num">03</span>
+          <div>
+            <p class="timeline-date">Product &amp; Growth Practice</p>
+            <p class="timeline-org">产品实习 · 用户增长 · AI提效<br>从教育增长、管理软件到出海工具产品，参与用户触达、业务流程设计、增长实验与数据复盘。</p>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-num">04</span>
+          <div>
+            <p class="timeline-date">AI Product Transition</p>
+            <p class="timeline-org">Agent · Skill · Workflow · Vibe Coding<br>将产品和增长中的重复分析、内容生产与策略判断拆解为可复用、可验证、可落地的AI工作流。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== EXPERIENCE ==================== -->
+<section class="section" id="experience">
+  <div class="container">
+    <p class="section-label fade-in">02 / 实习经历</p>
+    <h2 class="section-title fade-in">我做了什么</h2>
+
+    <!-- Exp Card 1 -->
+    <div class="exp-card fade-in" style="margin-top:3rem;">
+      <p class="exp-card-quote">「如何用 AI 重构工具类产品的获客、激活与转化链路？」</p>
+      <p class="exp-card-meta">Webeye 南京网眼 · 产品实习生 · AI 赋能增长</p>
+      <p class="exp-card-desc" style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:0.75rem;">围绕海外工具类 App 的增长链路，我参与搭建了 ASO 关键词分析 Workflow、Push 文案生成 Agent 和 Paywall 竞品分析 Skill，把原本依赖人工经验的优化流程，转化为可复用、可验证的 AI 工作流。</p>
+      <div class="exp-card-stats">
+        <div class="exp-stat"><span class="exp-stat-val">+35%</span><span class="exp-stat-label">ASO 自然下载提升</span></div>
+        <div class="exp-stat"><span class="exp-stat-val">+74.8%</span><span class="exp-stat-label">Push 实验组 CTR</span></div>
+        <div class="exp-stat"><span class="exp-stat-val">+97.8%</span><span class="exp-stat-label">Push 点击量提升</span></div>
+      </div>
+      <div class="exp-card-tags">
+        <span class="tag">AI Growth</span><span class="tag">ASO</span><span class="tag">Push</span><span class="tag">Paywall</span><span class="tag">A/B Testing</span><span class="tag">Workflow</span>
+      </div>
+      <a href="#exp-detail-1" class="exp-card-link">查看完整经历 →</a>
+    </div>
+
+    <!-- Exp Card 2 -->
+    <div class="exp-card fade-in">
+      <p class="exp-card-quote">「如何把线下门店管理问题，转化为可落地的软件系统？」</p>
+      <p class="exp-card-meta">小镇攻城狮 · 产品实习生 · 0-1 管理软件设计</p>
+      <p class="exp-card-desc" style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:0.75rem;">参与定制化管理软件从 0 到 1 的建设，负责门店管理、客户管理、销售巡店等模块的需求梳理、信息架构与高保真原型设计。</p>
+      <div class="exp-card-tags">
+        <span class="tag">0-1 Product</span><span class="tag">Requirement</span><span class="tag">IA</span><span class="tag">Prototype</span>
+      </div>
+      <a href="#exp-detail-2" class="exp-card-link">查看完整经历 →</a>
+    </div>
+
+    <!-- Exp Card 3 -->
+    <div class="exp-card fade-in">
+      <p class="exp-card-quote">「如何从用户触达到转化，真正提升增长效率？」</p>
+      <p class="exp-card-meta">新东方 · 用户增长产品运营实习生</p>
+      <p class="exp-card-desc" style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:0.75rem;">参与活动体系、社群运营、用户分层与私聊转化策略设计，围绕早鸟、拼团、公益课等场景构建转化路径。</p>
+      <div class="exp-card-tags">
+        <span class="tag">User Growth</span><span class="tag">Community</span><span class="tag">Conversion</span><span class="tag">Segmentation</span>
+      </div>
+      <a href="#exp-detail-3" class="exp-card-link">查看完整经历 →</a>
+    </div>
+
+    <div class="exp-modal" id="expModal" aria-hidden="true">
+      <div class="exp-modal-panel" role="dialog" aria-modal="true" aria-label="完整实习经历">
+        <button class="exp-modal-close" type="button" aria-label="关闭完整经历">&times;</button>
+
+    <!-- Exp Detail 1 -->
+    <div class="exp-detail webeye-detail fade-in" id="exp-detail-1" style="margin-top:3rem;">
+      <h3 style="font-weight:700;color:#fff;margin-bottom:1rem;">AI 赋能增长链路：ASO → Push → Paywall</h3>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:2rem;">在 Webeye 南京网眼，我主要围绕海外工具类 App 的获客、激活与转化链路，将原本依赖人工经验的增长优化流程，拆解为可复用的 AI Workflow、Agent 与 Skill。</p>
+      <div class="exp-detail-header">
+        <div class="exp-detail-header-item"><span>公司</span><strong>Webeye 南京网眼</strong></div>
+        <div class="exp-detail-header-item"><span>角色</span><strong>产品实习生</strong></div>
+        <div class="exp-detail-header-item"><span>方向</span><strong>AI 赋能增长</strong></div>
+      </div>
+      <div class="webeye-metrics">
+        <div><span>+35%</span><p>ASO 自然下载提升</p></div>
+        <div><span>+74.8%</span><p>Push 实验组 CTR</p></div>
+        <div><span>+97.8%</span><p>Push 点击量提升</p></div>
+      </div>
+      <p style="text-align:center;color:rgba(255,255,255,0.3);margin-bottom:1.5rem;">ASO 解决用户从哪里来。&nbsp;&nbsp;Push 解决用户是否回来。&nbsp;&nbsp;Paywall 解决用户是否愿意付费。</p>
+
+      <div class="webeye-work-card">
+      <h4>01 AI 辅助 ASO 关键词策略</h4>
+      <p><strong>背景：</strong>海外工具类 App 高度依赖 App Store 搜索流量，但多产品、多语言、多竞品环境下，传统人工关键词分析效率低，且策略判断容易依赖经验。</p>
+      <p><strong>我做了什么：</strong>参与设计 AI 辅助 ASO 关键词分析 Workflow，将关键词拆分为曝光层、转化层和长尾层，并从竞品标题、副标题、关键词字段、描述、截图和评论中提取优化机会。使用 AI 辅助完成关键词清洗、去重、分类、竞品对标和多语言适配。</p>
+      <p><strong>结果：</strong>在清理类产品中，通过补充 duplicate、cache cleaner、clear space 等高意图功能词，推动自然下载量提升 <strong style="color:#7c3aed;">35%</strong>，App Store 搜索流量较前期提升约 1 倍。</p>
+      <p><strong>复盘：</strong>ASO 不是简单堆关键词，而是围绕用户搜索意图、竞品空位和产品定位进行匹配。AI 的价值在于提高分析效率，把零散经验转化为可复用的关键词策略流程。</p>
+      </div>
+
+      <div class="webeye-work-card">
+      <h4>02 AI 赋能 Push 文案生成与 A/B 测试</h4>
+      <p><strong>背景：</strong>Push 是工具类 App 提升用户激活和召回的重要触点，但人工写文案效率低、质量不稳定。</p>
+      <p><strong>我做了什么：</strong>负责搭建 Push 文案生成 Agent，拆解文案长度、关键词、数字、情绪触发、所有格表达和行动指令等变量。将文案抽象为问题预警类、情绪场景类、结果收益类和行动指令类，并基于信息量、痛点清晰度、紧迫感、相关性和可点击性进行规则化评分筛选。</p>
+      <p><strong>结果：</strong>A/B 测试中，人工文案对照组平均 CTR 为 1.24%，AI 文案实验组平均 CTR 为 <strong style="color:#7c3aed;">2.17%（+74.8%）</strong>；总点击量从 651 提升至 <strong style="color:#7c3aed;">1,289（+97.8%）</strong>。</p>
+      <p><strong>复盘：</strong>AI 不是替代文案创意，而是把高转化文案背后的规律抽象出来，再通过真实实验验证。</p>
+      </div>
+
+      <div class="webeye-work-card">
+      <h4>03 AI 竞品分析与 Paywall 订阅页实验设计</h4>
+      <p><strong>背景：</strong>工具类 App 的商业化高度依赖订阅转化。扫描类产品原 Paywall 转化率约为 0.92%，仍有优化空间。</p>
+      <p><strong>我做了什么：</strong>负责搭建 AI 竞品分析 Skill，从页面结构、权益表达、价格信息、CTA、视觉风格和付费说明等维度拆解竞品订阅页。输出 Scan 产品订阅页优化 PRD，设计 9 组 A/B 测试方案。</p>
+      <p><strong>结果：</strong>沉淀了 9 类 Paywall 设计模型，输出竞品分析报告、订阅页优化 PRD、原型方案和实验复盘文档。</p>
+      <p><strong>复盘：</strong>Paywall 优化不是把页面做得更好看，而是在转化效率、用户理解、付费信息透明度和平台合规之间找到平衡。</p>
+      </div>
+
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+        <p style="color:#7c3aed;font-weight:600;">我学到了</p>
+        <p>先定位增长瓶颈 → 拆解影响指标的关键变量 → 用 AI 提升分析和产出效率 → 用 A/B 测试验证效果 → 沉淀为可复用的 Skill、Workflow 和方法论。</p>
+      </div>
+    </div>
+
+    <!-- Exp Detail 2 -->
+    <div class="exp-detail fade-in" id="exp-detail-2">
+      <h3 style="font-weight:700;color:#fff;margin-bottom:1rem;">从 0 到 1 参与定制化管理软件设计</h3>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:2rem;">在小镇攻城狮，我参与渠道商门店运营与巡店管理系统建设，负责多个业务模块的需求梳理、信息架构和高保真原型设计。</p>
+      <div class="exp-detail-header">
+        <div class="exp-detail-header-item"><span>公司</span><strong>小镇攻城狮</strong></div>
+        <div class="exp-detail-header-item"><span>角色</span><strong>产品实习生</strong></div>
+        <div class="exp-detail-header-item"><span>方向</span><strong>0-1 产品设计</strong></div>
+      </div>
+      <p><strong>背景/业务场景：</strong>线下门店和渠道商存在运营、客户管理和销售巡店效率问题，需要通过管理软件沉淀流程，将复杂线下协作转成线上系统。</p>
+      <p><strong>我做了什么：</strong>负责门店管理、客户管理、销售巡店等模块的需求梳理与原型设计，帮助团队明确业务逻辑、页面结构和研发实现范围。</p>
+      <p><strong>结果：</strong>推动核心模块设计与上线，建立从业务访谈、需求梳理、信息架构到研发协作的完整产品工作方法。</p>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+        <p style="color:#7c3aed;font-weight:600;">我学到了</p>
+        <p>产品落地不是画界面，而是把真实业务流、角色权限和操作路径拆成可开发、可复用的系统。从业务流 → 到页面结构 → 再到研发实现。</p>
+      </div>
+    </div>
+
+    <!-- Exp Detail 3 -->
+    <div class="exp-detail fade-in" id="exp-detail-3">
+      <h3 style="font-weight:700;color:#fff;margin-bottom:1rem;">用户增长与转化运营实践</h3>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:2rem;">在新东方，我参与活动体系、社群运营、用户分层与私聊转化策略设计，形成了最早的用户增长与转化路径意识。</p>
+      <div class="exp-detail-header">
+        <div class="exp-detail-header-item"><span>公司</span><strong>新东方</strong></div>
+        <div class="exp-detail-header-item"><span>角色</span><strong>用户增长产品运营实习生</strong></div>
+        <div class="exp-detail-header-item"><span>方向</span><strong>用户触达与转化</strong></div>
+      </div>
+      <p><strong>背景/业务场景：</strong>围绕课程转化，需要通过活动、社群和私聊触达用户，并提升用户参与、信任建立和最终转化效率。</p>
+      <p><strong>我做了什么：</strong>参与社群活动节奏、用户分层、私聊话术和转化策略的设计与执行，让用户触达不只是发消息，而是有节奏的路径设计。</p>
+      <p><strong>结果：</strong>用户转化率提升 10%，社群互动率提升 25%，成功实现 350+新用户纯增。</p>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.06);">
+        <p style="color:#7c3aed;font-weight:600;">我学到了</p>
+        <p>增长不是单点运营动作，而是一条围绕用户触达、激活、信任建立和转化推进的完整路径。触达不是终点，转化才是闭环。</p>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AI SIDE PROJECTS ==================== -->
+<section class="section" id="projects">
+  <div class="container">
+    <p class="section-label fade-in">03 / AI Side Project</p>
+    <h2 class="section-title fade-in">把复杂任务，<br>做成可运行的 AI 产品原型。</h2>
+
+    <div class="project-grid">
+      <!-- Project Card 1 -->
+      <div class="project-card fade-in">
+        <img src="项目图片1.png" alt="PaperPath AI" class="project-card-img">
+        <div class="project-card-body">
+          <h3 class="project-card-title">PaperPath AI</h3>
+          <p class="project-card-desc">把一篇复杂 SCI 论文，转化为清晰的研究路径图。</p>
+          <div class="project-card-tags">
+            <span class="tag">AI Skill</span><span class="tag">BYOK</span><span class="tag">Self-hosted</span>
+          </div>
+          <a href="#project-detail-1" class="project-card-link">查看项目详情 →</a>
+        </div>
+      </div>
+
+      <!-- Project Card 2 -->
+      <div class="project-card fade-in">
+        <img src="项目图片2.png" alt="Douyin Beauty Growth Agent" class="project-card-img">
+        <div class="project-card-body">
+          <h3 class="project-card-title">Douyin Beauty Growth Agent</h3>
+          <p class="project-card-desc">一个面向中小型美容养生门店的 AI 增长顾问。</p>
+          <div class="project-card-tags">
+            <span class="tag">AI Growth Agent</span><span class="tag">6 Skills</span><span class="tag">Monthly Package</span>
+          </div>
+          <a href="#project-detail-2" class="project-card-link">查看项目详情 →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-modal" id="projectModal" aria-hidden="true">
+      <div class="project-modal-panel" role="dialog" aria-modal="true" aria-label="项目详情">
+        <button class="project-modal-close" type="button" aria-label="关闭项目详情">&times;</button>
+
+    <!-- Project Detail 1 -->
+    <div class="project-detail fade-in" id="project-detail-1" style="margin-top:3rem;">
+      <h3 style="font-weight:700;color:#fff;margin-bottom:0.5rem;">PaperPath AI</h3>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:2rem;">把一篇复杂 SCI 论文，转化为清晰的研究路径图。</p>
+
+      <h4>项目背景</h4>
+      <p>在科研阅读中，很多新手并不是完全看不懂论文，而是看不清论文背后的研究设计：作者为什么提出这个问题，回应了什么研究空白，采用了什么方法路径，创新点在哪里。传统论文总结工具通常只能压缩摘要或复述内容，但很难帮助用户真正理解一篇论文的"研究路径"。因此，我设计了 PaperPath AI，希望把论文阅读从"内容总结"推进到"研究逻辑建模"。</p>
+
+      <h4>用户问题</h4>
+      <p>目标用户主要是科研新手、硕博学生和正在做文献综述的研究者。他们常见问题包括：看得懂段落，但看不清整体逻辑；知道作者做了什么，但不知道为什么这样做；读完论文后，很难转化为自己的选题启发和写作素材。</p>
+
+      <h4>产品定位</h4>
+      <p>PaperPath AI 不是普通论文总结工具，而是一个面向科研阅读场景的 AI Skill。它的核心价值是：帮助用户把一篇复杂 SCI 论文，转化为清晰的研究路径图和结构化阅读卡片。</p>
+
+      <h4>我如何拆解这个问题</h4>
+      <p>我将论文阅读任务拆解为七个步骤：识别论文基础信息 → 拆解研究背景 → 识别研究空白 → 还原方法路径 → 判断创新点 → 分析期刊契合度 → 输出阅读卡片。</p>
+
+      <h4>AI 工作流</h4>
+      <p>论文输入 → 结构识别 → 研究逻辑拆解 → 研究路径图生成 → 创新点判断 → 期刊契合分析 → Markdown 阅读卡片导出。在这个流程中，AI 不只是"总结文本"，而是按照固定分析框架完成逐层推理。</p>
+
+      <h5>输入与输出</h5>
+      <p><strong style="color:rgba(255,255,255,0.7);">用户输入：</strong>论文内容、目标期刊或原发表期刊、用户研究方向、分析深度选择</p>
+      <p><strong style="color:rgba(255,255,255,0.7);">系统输出：</strong>一句话读懂论文、论文基础信息、研究逻辑拆解、研究路径图、方法流程拆解、创新点总结、期刊契合度分析、对用户研究的启发、Markdown 阅读卡片</p>
+
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="视频1.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
+      </div>
+    </div>
+
+    <!-- Project Detail 2 -->
+    <div class="project-detail fade-in" id="project-detail-2">
+      <h3 style="font-weight:700;color:#fff;margin-bottom:0.5rem;">Douyin Beauty Growth Agent</h3>
+      <p style="color:rgba(255,255,255,0.45);font-size:0.9rem;margin-bottom:2rem;">面向社区美容养生门店的 AI 抖音获客顾问</p>
+
+      <h4>项目背景</h4>
+      <p>中小美容养生门店并不缺少服务能力，但普遍缺少持续获客能力。很多门店老板知道自己有哪些项目，但一旦要做抖音、小红书或视频号，就会遇到很具体的问题：不知道吸引谁，不知道发什么，不知道怎么把短视频转化为私信咨询和到店体验。</p>
+
+      <h4>用户问题</h4>
+      <p>目标用户是中小型美容养生门店老板，尤其没有专业运营团队的门店。她们面临的问题包括：有项目但不知道主推什么、说不清目标客群痛点、不知道选题标题脚本、发了内容无法引导用户评论私信和到店。</p>
+
+      <h4>产品定位</h4>
+      <p>Douyin Beauty Growth Agent 是一个本地生活服务门店的 AI 增长顾问。核心价值：将门店信息、主推项目和经营目标，转化为目标客群、内容策略、视频脚本、视频生产包和私信转化话术。最终输出一份《月度抖音获客作战包》。</p>
+
+      <h4>AI Agent 架构</h4>
+      <p>整个系统由一个 Orchestrator Agent 和六个 Skill 组成：Business Analysis → Target Audience → Content Strategy → Monthly Content Planning → Script Generation → Video Packaging。</p>
+
+      <h5>知识库设计</h5>
+      <p>为了 AI 不泛泛生成内容，设计了五类知识库：用户画像库、项目库、痛点库、内容策略库、用户决策路径库。</p>
+
+      <h5>输入与输出</h5>
+      <p><strong style="color:rgba(255,255,255,0.7);">用户输入：</strong>门店介绍、所在城市、主要客户群、主营项目、本月主推项目、经营目标</p>
+      <p><strong style="color:rgba(255,255,255,0.7);">系统输出：</strong>门店业务分析、本月目标客群、内容策略报告、5 条视频内容日历、5 条视频脚本、5 个视频生产包、评论区与私信转化话术</p>
+
+      <div class="video-container">
+        <video controls preload="metadata">
+          <source src="视频2.mp4" type="video/mp4">
+          您的浏览器不支持视频播放。
+        </video>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SKILLS ==================== -->
+<section class="section" id="skills">
+  <div class="container">
+    <p class="section-label fade-in">04 / 技能</p>
+    <h2 class="section-title fade-in">我能把想法，推进成可验证的结果。</h2>
+
+    <div class="skills-grid">
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">&#9881;</div>
+        <h3 class="skill-card-title">AI PRODUCT &amp; WORKFLOW</h3>
+        <p class="skill-card-statement">把复杂任务<br><strong>拆成 AI</strong><br>可以执行的流程。</p>
+        <p class="skill-card-desc">把复杂任务拆成 AI 可以执行的流程。我关注的不是让 AI 生成一段内容，而是如何把高频、重复、依赖经验的任务，拆成结构化输入、推理链路、输出格式和可复用 Workflow。</p>
+        <p class="skill-card-tools"><span>ChatGPT</span><span>Cursor</span><span>Codex</span><span>Dify</span></p>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">&#9635;</div>
+        <h3 class="skill-card-title">PRODUCT THINKING</h3>
+        <p class="skill-card-statement">从用户问题出发，<br><strong>设计可以落地的</strong><br>产品方案。</p>
+        <p class="skill-card-desc">从用户问题出发，设计可以落地的产品方案。我能够从真实场景中识别用户痛点，将模糊需求拆解为产品功能、信息架构、交互流程和可开发的原型方案，并在沟通中持续收敛优先级。</p>
+        <p class="skill-card-tools"><span>Figma</span><span>Stitch AI</span><span>Notion</span><span>飞书</span></p>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-icon">&#9733;</div>
+        <h3 class="skill-card-title">GROWTH EXPERIMENT</h3>
+        <p class="skill-card-statement">用数据实验验证策略，<br>而不是<strong>只凭感觉</strong>。</p>
+        <p class="skill-card-desc">用数据实验验证策略，而不是只凭感觉。我具备增长链路拆解能力，能够围绕获客、激活、转化等关键节点，设计 ASO、Push、Paywall 等优化方案，并通过 A/B 测试判断策略是否真正有效。</p>
+        <p class="skill-card-tools"><span>Excel</span><span>SQL</span><span>Python</span><span>机器学习</span></p>
+      </div>
+    </div>
+    <p class="skills-note fade-in">AI 产品能力不是工具堆叠，而是把问题变成系统，把系统变成结果。</p>
+  </div>
+</section>
+
+<!-- ==================== CONTACT ==================== -->
+<section class="section" id="contact">
+  <div class="container">
+    <p class="section-label fade-in">05 / 联系我</p>
+    <h2 class="section-title fade-in">在真实问题里，做一点有用的改变。</h2>
+    <p class="section-subtitle fade-in">我正在寻找与 AI 相关的产品、产品运营、增长及智能硬件相关工作机会。如果你对我的项目、经历或 AI 实践感兴趣，欢迎与我交流。</p>
+
+    <div class="contact-grid" style="margin-top:3rem;">
+      <div class="fade-in">
+        <div class="contact-info-item">
+          <p class="contact-info-label">Email</p>
+          <p class="contact-info-value"><a href="mailto:yaosidan2001@163.com">yaosidan2001@163.com</a></p>
+        </div>
+        <div class="contact-info-item">
+          <p class="contact-info-label">电话</p>
+          <p class="contact-info-value">18858358537</p>
+        </div>
+        <div class="contact-info-item">
+          <p class="contact-info-label">微信</p>
+          <p class="contact-info-value">18858358537</p>
+        </div>
+      </div>
+      <div class="fade-in" style="display:flex;align-items:flex-start;flex-direction:column;gap:1rem;">
+        <a href="姚思丹CV.pdf" class="btn btn-primary" download style="margin-bottom:0.5rem;">下载我的简历</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SCRIPTS ==================== -->
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // --- Fade-in on Scroll ---
+    const fadeEls = document.querySelectorAll('.fade-in');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+      fadeEls.forEach(el => observer.observe(el));
+    } else {
+      fadeEls.forEach(el => el.classList.add('visible'));
+    }
+
+    document.querySelectorAll('.hero .fade-in').forEach(el => el.classList.add('visible'));
+
+    // --- Nav: Active Section Highlight ---
+    const sections = document.querySelectorAll('section[id]');
+    const navLinksAll = document.querySelectorAll('.nav-links a');
+    const setActiveNav = () => {
+      let current = 'hero';
+      sections.forEach(sec => {
+        const top = sec.offsetTop - 120;
+        if (window.scrollY >= top) current = sec.getAttribute('id');
+      });
+      navLinksAll.forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+      });
+    };
+    setActiveNav();
+    window.addEventListener('scroll', setActiveNav, { passive: true });
+
+    // --- Mobile Nav Toggle ---
+    const toggle = document.getElementById('navToggle');
+    const navList = document.getElementById('navLinks');
+    if (toggle && navList) {
+      toggle.addEventListener('click', () => {
+        navList.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', navList.classList.contains('open'));
+      });
+      navLinksAll.forEach(a => {
+        a.addEventListener('click', () => {
+          navList.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // --- Experience Detail Toggle ---
+    const expCards = document.querySelectorAll('.exp-card');
+    const expDetails = document.querySelectorAll('.exp-detail[id]');
+    const expModal = document.getElementById('expModal');
+    const expModalPanel = expModal ? expModal.querySelector('.exp-modal-panel') : null;
+    const expModalClose = expModal ? expModal.querySelector('.exp-modal-close') : null;
+    const closeExpDetail = () => {
+      if (!expModal) return;
+      expModal.classList.remove('is-open');
+      expModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('exp-modal-open');
+      expDetails.forEach(detail => detail.classList.remove('is-open'));
+      expCards.forEach(card => {
+        card.classList.remove('is-selected');
+        card.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    const openExpDetail = (targetId) => {
+      const target = document.querySelector(targetId);
+      if (!target || !expModal) return;
+
+      expDetails.forEach(detail => detail.classList.remove('is-open'));
+      expCards.forEach(card => {
+        card.classList.remove('is-selected');
+        card.setAttribute('aria-expanded', 'false');
+      });
+
+      target.classList.add('is-open');
+      target.classList.add('visible');
+      expModal.classList.add('is-open');
+      expModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('exp-modal-open');
+      if (expModalPanel) expModalPanel.scrollTop = 0;
+
+      const activeCard = Array.from(expCards).find(card => {
+        const link = card.querySelector('.exp-card-link[href^="#exp-detail-"]');
+        return link && link.getAttribute('href') === targetId;
+      });
+      if (activeCard) {
+        activeCard.classList.add('is-selected');
+        activeCard.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    expCards.forEach(card => {
+      const link = card.querySelector('.exp-card-link[href^="#exp-detail-"]');
+      if (!link) return;
+      const targetId = link.getAttribute('href');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-expanded', 'false');
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        openExpDetail(targetId);
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openExpDetail(targetId);
+        }
+      });
+    });
+
+    if (expModal) {
+      expModal.addEventListener('click', (event) => {
+        if (event.target === expModal) closeExpDetail();
+      });
+    }
+
+    if (expModalClose) {
+      expModalClose.addEventListener('click', closeExpDetail);
+    }
+
+    // --- Project Detail Toggle ---
+    const projectCards = document.querySelectorAll('.project-card');
+    const projectDetails = document.querySelectorAll('.project-detail[id]');
+    const projectModal = document.getElementById('projectModal');
+    const projectModalPanel = projectModal ? projectModal.querySelector('.project-modal-panel') : null;
+    const projectModalClose = projectModal ? projectModal.querySelector('.project-modal-close') : null;
+    const closeProjectDetail = () => {
+      if (!projectModal) return;
+      projectModal.classList.remove('is-open');
+      projectModal.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('project-modal-open');
+      projectDetails.forEach(detail => {
+        detail.querySelectorAll('video').forEach(video => {
+          video.pause();
+          video.currentTime = 0;
+        });
+      });
+      projectDetails.forEach(detail => detail.classList.remove('is-open'));
+      projectCards.forEach(card => {
+        card.classList.remove('is-selected');
+        card.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    const openProjectDetail = (targetId) => {
+      const target = document.querySelector(targetId);
+      if (!target || !projectModal) return;
+
+      projectDetails.forEach(detail => detail.classList.remove('is-open'));
+      projectCards.forEach(card => {
+        card.classList.remove('is-selected');
+        card.setAttribute('aria-expanded', 'false');
+      });
+
+      target.classList.add('is-open');
+      target.classList.add('visible');
+      projectModal.classList.add('is-open');
+      projectModal.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('project-modal-open');
+      if (projectModalPanel) projectModalPanel.scrollTop = 0;
+
+      const activeCard = Array.from(projectCards).find(card => {
+        const link = card.querySelector('.project-card-link[href^="#project-detail-"]');
+        return link && link.getAttribute('href') === targetId;
+      });
+      if (activeCard) {
+        activeCard.classList.add('is-selected');
+        activeCard.setAttribute('aria-expanded', 'true');
+      }
+    };
+
+    projectCards.forEach(card => {
+      const link = card.querySelector('.project-card-link[href^="#project-detail-"]');
+      if (!link) return;
+      const targetId = link.getAttribute('href');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-expanded', 'false');
+      card.addEventListener('click', (event) => {
+        event.preventDefault();
+        openProjectDetail(targetId);
+      });
+      card.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          openProjectDetail(targetId);
+        }
+      });
+    });
+
+    if (projectModal) {
+      projectModal.addEventListener('click', (event) => {
+        if (event.target === projectModal) closeProjectDetail();
+      });
+    }
+
+    if (projectModalClose) {
+      projectModalClose.addEventListener('click', closeProjectDetail);
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && expModal && expModal.classList.contains('is-open')) {
+        closeExpDetail();
+      }
+      if (event.key === 'Escape' && projectModal && projectModal.classList.contains('is-open')) {
+        closeProjectDetail();
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
